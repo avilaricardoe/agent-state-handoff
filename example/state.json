@@ -1,0 +1,13 @@
+{
+  "agent": "morning-brief",
+  "completed_at": "2026-12-01T13:04:12+0000",
+  "counters": {
+    "days_running": 142,
+    "briefs_this_week": 5
+  },
+  "last_outputs": {
+    "brief_id": "2026-12-01",
+    "delivered_via": "email"
+  },
+  "run_date": "2026-12-01"
+}
