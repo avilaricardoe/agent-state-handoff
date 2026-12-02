@@ -26,4 +26,4 @@ Because you will debug this at 7 am when the brief did not arrive, and `cat stat
 
 - [ai-incident-taxonomy](https://github.com/avilaricardoe/ai-incident-taxonomy): what to watch for once agents touch the real world.
 
-Maintained by Ricardo Avila, AI delivery lead and senior TPM in Austin, TX. More at [512ai.co](https://512ai.co).
+Maintained by Ricardo Avila. I work as an AI delivery lead and senior TPM in Austin, TX; more at [512ai.co](https://512ai.co).

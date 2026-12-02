@@ -21,7 +21,7 @@ A crash at any point leaves `completed_at` null or stale, which the next run can
 The first thing a run does is compare `run_date` with the last date the schedule says should have run. Three outcomes:
 
 - Expected date present, sentinel set: normal path, carry on.
-- Expected date present, sentinel null or stale: the last run died partway. Its side effects may be partial; verify them (rule 5) before redoing or skipping work.
+- Expected date present with a null or stale sentinel: the last run died partway. Its side effects may be partial; verify them (rule 5) before redoing or skipping work.
 - Expected date missing: one or more runs never happened. Branch into catch-up explicitly: process the gap, or log that the gap is being skipped. Never silently pretend continuity.
 
 ## 4. Carry counters explicitly
@@ -46,7 +46,7 @@ Keep it small. State is for handoff, not for archival.
 
 - `agent`: name, so a file found loose identifies itself.
 - `run_date`: the date this state describes, ISO format.
-- `completed_at`: the sentinel, full timestamp or null.
+- `completed_at`: the sentinel. A full timestamp, or null when the run never finished.
 - `counters`: the numbers this agent owns across runs.
 - `last_outputs`: just enough identity of what the last run produced to verify claims (an id, a link), not the content itself.
 
