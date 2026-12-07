@@ -1,0 +1,27 @@
+name: gitleaks
+
+# Blocks secrets from entering the repo. Runs on every push and PR, independent
+# of anyone's local machine. Scans the new commits (not full history), so known
+# historical findings do not re-flag. Rules live in .gitleaks.toml at the repo
+# root (same rules as the backend repo).
+on:
+  push:
+  pull_request:
+
+# The action lists PR commits through the GitHub API on pull_request events;
+# the default GITHUB_TOKEN needs pull-requests: read or it fails with 403.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
